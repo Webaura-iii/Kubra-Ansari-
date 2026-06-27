@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kubra Ansari — Creator · Pharmacist · Teacher · Anchor · Event Host</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0F0714;
+    --card:      #1C0E24;
+    --card2:     #251630;
+    --rose:      #C9956B;
+    --mauve:     #9B7FA6;
+    --lilac:     #C4A8D4;
+    --text:      #F0E8F5;
+    --muted:     #9A8FA8;
+    --gold:      #D4AF87;
+    --amber:     #E8A830;
+    --stage-bg:  #140A08;
+    --stage-card:#1E1008;
+    --shimmer1:  #C9956B33;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: linear-gradient(to bottom, #0F071490, transparent);
+    backdrop-filter: blur(10px);
+    transition: background 0.4s;
+  }
+  nav.scrolled { background: #0F0714ee; }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 300; letter-spacing: 0.15em;
+    color: var(--rose); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--rose); }
+  .nav-links a.events-link { color: var(--amber); }
+  .nav-links a.events-link:hover { color: #F0C060; }
+  .nav-cta {
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.5rem 1.3rem; border: 1px solid var(--rose);
+    color: var(--rose); text-decoration: none; border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover { background: var(--rose); color: var(--bg); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 6rem 2rem 4rem;
+    overflow: hidden;
+  }
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); opacity: 0.18;
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+  .orb-1 { width: 500px; height: 500px; background: #9B7FA6; top: -100px; left: -100px; animation-delay: 0s; }
+  .orb-2 { width: 400px; height: 400px; background: #C9956B; top: 30%; right: -80px; animation-delay: -4s; }
+  .orb-3 { width: 350px; height: 350px; background: #5C3D72; bottom: -80px; left: 30%; animation-delay: -8s; }
+  @keyframes drift {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(30px, 20px) scale(1.08); }
+  }
+
+  .hero-inner { position: relative; z-index: 1; max-width: 820px; }
+  .hero-eyebrow {
+    display: inline-block; font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--rose); margin-bottom: 1.8rem;
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 9vw, 7.5rem); font-weight: 300; line-height: 0.95;
+    margin-bottom: 1.4rem;
+    opacity: 0; animation: fadeUp 0.9s 0.4s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--rose), var(--lilac));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-tagline {
+    font-size: clamp(0.95rem, 2vw, 1.15rem); font-weight: 300;
+    color: var(--muted); max-width: 560px; margin: 0 auto 2.5rem;
+    opacity: 0; animation: fadeUp 0.9s 0.6s forwards;
+  }
+  .hero-roles {
+    display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 3rem;
+    opacity: 0; animation: fadeUp 0.9s 0.8s forwards;
+  }
+  .role-pill {
+    font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.42rem 1rem; border-radius: 100px; border: 1px solid;
+  }
+  .rp-1 { border-color: var(--rose); color: var(--rose); }
+  .rp-2 { border-color: var(--lilac); color: var(--lilac); }
+  .rp-3 { border-color: var(--gold); color: var(--gold); }
+  .rp-4 { border-color: var(--mauve); color: var(--mauve); }
+  .rp-5 { border-color: var(--amber); color: var(--amber); background: #E8A83010; }
+
+  .hero-stats {
+    display: flex; justify-content: center; gap: 3rem; margin-bottom: 3rem;
+    opacity: 0; animation: fadeUp 0.9s 1s forwards;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem; font-weight: 600; line-height: 1;
+    background: linear-gradient(135deg, var(--rose), var(--lilac));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .stat-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; }
+
+  .hero-cta-group {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.9s 1.2s forwards;
+  }
+  .btn-primary {
+    padding: 0.82rem 2rem; background: linear-gradient(135deg, var(--rose), #B07755);
+    color: #fff; text-decoration: none; border-radius: 3px;
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+  .btn-gold {
+    padding: 0.82rem 2rem; background: linear-gradient(135deg, var(--amber), #C07820);
+    color: #0F0714; text-decoration: none; border-radius: 3px;
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .btn-gold:hover { opacity: 0.88; transform: translateY(-2px); }
+  .btn-outline {
+    padding: 0.82rem 2rem; border: 1px solid var(--mauve);
+    color: var(--mauve); text-decoration: none; border-radius: 3px;
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { background: var(--mauve); color: var(--bg); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+    opacity: 0; animation: fadeUp 1s 1.8s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 44px;
+    background: linear-gradient(to bottom, var(--rose), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+  /* ── SHARED SECTION ── */
+  section { position: relative; z-index: 1; }
+  .section-inner { max-width: 1100px; margin: 0 auto; padding: 6rem 2rem; }
+  .section-eyebrow {
+    font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--rose); margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start; margin-top: 3rem;
+  }
+  .about-text p {
+    color: var(--muted); line-height: 1.85; margin-bottom: 1.2rem; font-weight: 300;
+  }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .about-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-style: italic; font-weight: 300;
+    color: var(--lilac); line-height: 1.4; margin-top: 2rem;
+    padding-left: 1.5rem; border-left: 2px solid var(--rose);
+  }
+  .facets-grid { display: flex; flex-direction: column; gap: 1rem; }
+  .facet-card {
+    background: var(--card); border: 1px solid #2D1B3D;
+    border-radius: 6px; padding: 1.4rem 1.6rem;
+    display: flex; align-items: flex-start; gap: 1.1rem;
+    transition: border-color 0.3s, transform 0.3s; position: relative; overflow: hidden;
+  }
+  .facet-card::before {
+    content:''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent, var(--shimmer1));
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .facet-card:hover { border-color: var(--rose); transform: translateX(4px); }
+  .facet-card:hover::before { opacity: 1; }
+  .facet-icon { font-size: 1.7rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .facet-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 400; margin-bottom: 0.25rem;
+  }
+  .facet-card p { font-size: 0.82rem; color: var(--muted); font-weight: 300; }
+
+  /* ── STATS BAND ── */
+  .stats-band {
+    background: var(--card);
+    border-top: 1px solid #2A1638; border-bottom: 1px solid #2A1638;
+  }
+  .stats-band .section-inner {
+    padding: 3.5rem 2rem;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 1.5rem; text-align: center;
+  }
+  .band-stat .stat-num { font-size: 2.6rem; }
+  .band-stat .stat-label { margin-top: 0.4rem; }
+  .band-stat.amber-stat .stat-num {
+    background: linear-gradient(135deg, var(--amber), #F0C060);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  /* ── CONTENT PILLARS ── */
+  .pillars-bg { background: linear-gradient(180deg, var(--bg), #180B20, var(--bg)); }
+  .pillars-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.4rem; margin-top: 3rem;
+  }
+  .pillar-card {
+    background: var(--card2); border: 1px solid #2A1638;
+    border-radius: 8px; padding: 2rem 1.6rem;
+    text-align: center; transition: all 0.4s; cursor: default; position: relative; overflow: hidden;
+  }
+  .pillar-card::after {
+    content:''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px; background: linear-gradient(to right, transparent, var(--rose), transparent);
+    transform: scaleX(0); transition: transform 0.4s;
+  }
+  .pillar-card:hover { transform: translateY(-6px); border-color: #3D1F50; }
+  .pillar-card:hover::after { transform: scaleX(1); }
+  .pillar-emoji { font-size: 2.2rem; margin-bottom: 1rem; }
+  .pillar-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 400; margin-bottom: 0.5rem;
+  }
+  .pillar-card p { font-size: 0.82rem; color: var(--muted); font-weight: 300; line-height: 1.7; }
+
+  /* ─────────────────────────────────────────
+     ✦ TIME TO SHINE — EVENTS WORLD
+     Completely different visual register:
+     deep charcoal + amber stage lighting
+  ───────────────────────────────────────── */
+  .events-world {
+    background: var(--stage-bg);
+    position: relative; overflow: hidden;
+    border-top: 1px solid #2A1808;
+    border-bottom: 1px solid #2A1808;
+  }
+
+  /* Stage curtain gradient sides */
+  .events-world::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to right, #8B1A0820 0%, transparent 20%),
+      linear-gradient(to left,  #8B1A0820 0%, transparent 20%),
+      radial-gradient(ellipse 80% 60% at 50% 0%, #E8A83012 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Spotlight cone — the signature element */
+  .spotlight-wrap {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 600px; height: 340px;
+    pointer-events: none; overflow: hidden;
+  }
+  .spotlight-cone {
+    position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 120px solid transparent;
+    border-right: 120px solid transparent;
+    border-top: 340px solid #E8A83016;
+    filter: blur(24px);
+    animation: spotSway 8s ease-in-out infinite;
+  }
+  .spotlight-cone-sharp {
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 60px solid transparent;
+    border-right: 60px solid transparent;
+    border-top: 260px solid #E8A83008;
+    filter: blur(6px);
+    animation: spotSway 8s ease-in-out infinite;
+  }
+  @keyframes spotSway {
+    0%   { left: 44%; }
+    50%  { left: 56%; }
+    100% { left: 44%; }
+  }
+
+  /* Stage floor line */
+  .stage-floor {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(to right, transparent, var(--amber), var(--gold), var(--amber), transparent);
+    opacity: 0.4;
+  }
+
+  .events-inner { max-width: 1100px; margin: 0 auto; padding: 6rem 2rem 5rem; position: relative; z-index: 1; }
+
+  .events-header { text-align: center; margin-bottom: 4rem; }
+  .events-eyebrow {
+    font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 1.2rem; display: block;
+  }
+  .events-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 700; line-height: 1;
+    letter-spacing: -0.02em; color: var(--text);
+  }
+  .events-headline .shine-word {
+    background: linear-gradient(135deg, var(--amber) 0%, #F8E080 40%, var(--gold) 60%, var(--amber) 100%);
+    background-size: 200%;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    animation: shimmerText 3s ease-in-out infinite;
+  }
+  @keyframes shimmerText {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .events-sub {
+    font-size: 1rem; color: #9A8A78; font-weight: 300; margin-top: 1.2rem; max-width: 520px; margin-left: auto; margin-right: auto;
+  }
+
+  /* Divider with star */
+  .star-divider {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 2rem auto 3.5rem; max-width: 300px;
+  }
+  .star-divider::before, .star-divider::after {
+    content:''; flex: 1; height: 1px;
+    background: linear-gradient(to right, transparent, var(--amber));
+  }
+  .star-divider::after { background: linear-gradient(to left, transparent, var(--amber)); }
+  .star-divider span { color: var(--amber); font-size: 1rem; }
+
+  /* Events grid */
+  .events-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.4rem; margin-bottom: 4rem;
+  }
+  .event-card {
+    background: var(--stage-card); border: 1px solid #2E1A08;
+    border-radius: 8px; padding: 1.8rem 1.6rem;
+    transition: all 0.4s; position: relative; overflow: hidden;
+  }
+  .event-card::before {
+    content:''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(to right, transparent, var(--amber), transparent);
+    transform: scaleX(0); transition: transform 0.4s; transform-origin: center;
+  }
+  .event-card:hover { transform: translateY(-5px); border-color: #5A3010; }
+  .event-card:hover::before { transform: scaleX(1); }
+  .event-icon { font-size: 2.2rem; margin-bottom: 1.1rem; }
+  .event-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 400; color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .event-card p { font-size: 0.82rem; color: #7A6A58; line-height: 1.75; font-weight: 300; }
+
+  /* Featured event highlight */
+  .event-featured {
+    background: linear-gradient(135deg, #1E1008, #2A1508);
+    border-color: #4A2808; grid-column: span 1;
+  }
+  .event-featured h3 { color: var(--amber); }
+  .event-tag {
+    display: inline-block; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.25rem 0.65rem; border: 1px solid var(--amber); color: var(--amber);
+    border-radius: 100px; margin-bottom: 0.8rem;
+  }
+
+  /* Events showcase — the instagram grid feel */
+  .events-showcase {
+    margin-bottom: 3.5rem;
+  }
+  .showcase-label {
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: #7A6A58; margin-bottom: 1.2rem; text-align: center;
+  }
+  .showcase-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0.8rem;
+  }
+  .showcase-item {
+    aspect-ratio: 1; border-radius: 6px; overflow: hidden;
+    background: var(--stage-card); border: 1px solid #2E1A08;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; transition: all 0.3s; cursor: default;
+  }
+  .showcase-item:hover { border-color: var(--amber); transform: scale(1.03); }
+  .showcase-item .si-emoji { font-size: 2.5rem; }
+  .showcase-item .si-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 0.6rem 0.5rem 0.5rem;
+    background: linear-gradient(to top, #140A08cc, transparent);
+    font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold); text-align: center;
+  }
+
+  /* Events CTA */
+  .events-cta-row {
+    display: flex; align-items: center; justify-content: center;
+    gap: 1.5rem; flex-wrap: wrap;
+  }
+  .btn-stage {
+    padding: 0.9rem 2.4rem;
+    background: linear-gradient(135deg, var(--amber), #C07820);
+    color: #0F0714; text-decoration: none; border-radius: 3px;
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+    transition: all 0.3s;
+  }
+  .btn-stage:hover { transform: translateY(-2px); box-shadow: 0 8px 30px #E8A83040; }
+  .btn-stage-outline {
+    padding: 0.9rem 2rem; border: 1px solid var(--amber);
+    color: var(--amber); text-decoration: none; border-radius: 3px;
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .btn-stage-outline:hover { background: var(--amber); color: var(--stage-bg); }
+
+  /* ── COLLAB ── */
+  .collab-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.6rem; margin-top: 3rem;
+  }
+  .collab-card {
+    background: var(--card); border: 1px solid #2D1B3D;
+    border-radius: 8px; padding: 1.8rem;
+    transition: all 0.3s;
+  }
+  .collab-card:hover { border-color: var(--mauve); }
+  .collab-icon { font-size: 1.9rem; margin-bottom: 0.9rem; }
+  .collab-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 400; margin-bottom: 0.4rem;
+  }
+  .collab-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.75; font-weight: 300; }
+
+  /* ── REACH QUOTE ── */
+  .reach-section { background: linear-gradient(135deg, #180B20, #0F0714); }
+  .reach-inner { max-width: 720px; margin: 0 auto; text-align: center; padding: 6rem 2rem; }
+  .reach-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem); font-style: italic; font-weight: 300;
+    color: var(--lilac); line-height: 1.5; margin-bottom: 2rem;
+  }
+  .reach-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted);
+  }
+  .badge-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--rose); }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid; grid-template-columns: 1.2fr 1fr;
+    gap: 5rem; align-items: start; margin-top: 3rem;
+  }
+  .contact-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; margin-bottom: 1.5rem;
+  }
+  .contact-text p { color: var(--muted); font-weight: 300; line-height: 1.85; margin-bottom: 1.2rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1.1rem 1.4rem; background: var(--card);
+    border: 1px solid #2D1B3D; border-radius: 6px;
+    text-decoration: none; color: var(--text); transition: all 0.3s; font-size: 0.88rem;
+  }
+  .contact-link:hover { border-color: var(--rose); color: var(--rose); transform: translateX(4px); }
+  .contact-link.events-link-item:hover { border-color: var(--amber); color: var(--amber); }
+  .contact-link-icon { font-size: 1.2rem; }
+  .contact-link-label {
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 2.5rem 2rem;
+    border-top: 1px solid #1C1028;
+    font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em;
+  }
+  footer span { color: var(--rose); }
+  footer .amber { color: var(--amber); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .pillars-grid, .events-grid { grid-template-columns: 1fr 1fr; }
+    .showcase-grid { grid-template-columns: repeat(2, 1fr); }
+    .collab-grid { grid-template-columns: 1fr; }
+    .stats-band .section-inner { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  }
+  @media (max-width: 560px) {
+    .pillars-grid, .events-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    .stats-band .section-inner { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── REAL PHOTOS ── */
+  .photo-frame {
+    position: relative; overflow: hidden; border-radius: 10px;
+    border: 1px solid #2D1B3D;
+    box-shadow: 0 20px 60px #00000060;
+  }
+  .photo-frame img {
+    width: 100%; display: block; object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .photo-frame:hover img { transform: scale(1.03); }
+  .photo-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 1.5rem 1.2rem 1rem;
+    background: linear-gradient(to top, #0F0714ee 0%, transparent 100%);
+  }
+  .photo-caption {
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--rose);
+  }
+
+  /* ── MILESTONE HERO PHOTO ── */
+  .milestone-block {
+    display: grid; grid-template-columns: 1fr 1.1fr;
+    gap: 4rem; align-items: center; margin-top: 4rem;
+  }
+  .milestone-text .milestone-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 10vw, 8rem); font-weight: 600; line-height: 0.9;
+    background: linear-gradient(135deg, #D4AF87, #F8E080, #C9956B);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .milestone-text .milestone-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 300; font-style: italic; color: var(--lilac);
+    margin-bottom: 1rem;
+  }
+  .milestone-text p { color: var(--muted); font-weight: 300; line-height: 1.8; margin-bottom: 1rem; }
+  .milestone-roles {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem;
+  }
+  .mrole {
+    font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.3rem 0.8rem; border-radius: 100px;
+    border: 1px solid var(--gold); color: var(--gold);
+  }
+  .milestone-img { position: relative; }
+  .milestone-img .glow-ring {
+    position: absolute; inset: -12px; border-radius: 14px;
+    background: conic-gradient(var(--rose), var(--lilac), var(--gold), var(--rose));
+    opacity: 0.3; filter: blur(20px); z-index: 0;
+    animation: ringPulse 4s ease-in-out infinite;
+  }
+  @keyframes ringPulse { 0%,100%{opacity:0.2} 50%{opacity:0.45} }
+  .milestone-img .photo-frame { position: relative; z-index: 1; }
+  .dream-bar {
+    text-align: center; margin-top: 1.2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-style: italic; letter-spacing: 0.15em; color: var(--gold); opacity: 0.8;
+  }
+
+  /* ── PHOTOS STRIP (3 photos) ── */
+  .photo-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem; margin-top: 3rem;
+  }
+  .photo-strip-item { position: relative; }
+  .photo-strip-item .photo-frame { height: 380px; }
+  .photo-strip-item .photo-frame img { height: 100%; }
+
+  /* ── EVENTS PHOTO PAIR ── */
+  .events-photo-pair {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.2rem; margin-bottom: 3rem;
+  }
+  .events-photo-pair .photo-frame { height: 300px; }
+  .events-photo-pair .photo-frame img { height: 100%; }
+
+  @media (max-width: 900px) {
+    .milestone-block { grid-template-columns: 1fr; gap: 2.5rem; }
+    .photo-strip { grid-template-columns: 1fr; }
+    .photo-strip-item .photo-frame { height: 280px; }
+    .events-photo-pair { grid-template-columns: 1fr; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">Kubra Ansari</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#content">Content</a></li>
+    <li><a href="#events" class="events-link">✦ Events</a></li>
+    <li><a href="#collab">Collabs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Work with Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="hero-inner">
+    <span class="hero-eyebrow">✦ Verified Creator · 24.6K Followers · Event Host</span>
+    <h1 class="hero-name">Kubra<br><em>Ansari</em></h1>
+    <p class="hero-tagline">Where faith meets creativity a Hijabi creator, pharmacist, teacher, anchor, and the woman behind <em style="font-style:italic;color:var(--amber)">Time to Shine</em> events.</p>
+    <div class="hero-roles">
+      <span class="role-pill rp-1">Hijabi Creator</span>
+      <span class="role-pill rp-2">Hospital Pharmacist</span>
+      <span class="role-pill rp-3">Teacher</span>
+      <span class="role-pill rp-4">Mother of Twins</span>
+      <span class="role-pill rp-5">✦ Event Organizer</span>
+      <span class="role-pill rp-1" style="border-color:var(--lilac);color:var(--lilac);">Anchor</span>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">24.6K</div><div class="stat-label">Followers</div></div>
+      <div><div class="stat-num">3.8K</div><div class="stat-label">Posts</div></div>
+      <div><div class="stat-num">1M+</div><div class="stat-label">Reel Views</div></div>
+      <div><div class="stat-num">212+</div><div class="stat-label">Event Posts</div></div>
+    </div>
+    <div class="hero-cta-group">
+      <a href="#events" class="btn-gold">✦ Time to Shine Events</a>
+      <a href="#collab" class="btn-primary">Collab with Me</a>
+      <a href="#about" class="btn-outline">Learn More</a>
+    </div>
+  </div>
+  <!-- <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll
+  </div> -->
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">About Me</p>
+    <h2 class="section-title reveal">More than a creator —<br><em style="font-family:'Cormorant Garamond';font-style:italic;font-weight:300;color:var(--lilac)">a living story of balance</em></h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm <strong>Kubra Ansari</strong> a <strong>verified Hijabi content creator</strong>, hospital pharmacist, dedicated teacher, twin mom, and the founder of <strong style="color:var(--amber)">Time to Shine</strong> events. My content celebrates identity, faith, and everyday life authentically, without filters.</p>
+        <p>With over <strong>24,600 followers</strong> and reels crossing millions of views, I've built a community that believes in real, relatable, and meaningful content. From pharmacist tips to twin-mom diaries, every post is a piece of my life shared with love.</p>
+        <p>Beyond the screen, I organize and host live community events bringing people together, showcasing talent, and giving everyone a chance to <em style="font-style:italic;color:var(--amber)">shine</em>.</p>
+        <blockquote class="about-quote">Alhamdulillah for every view, every story, every stage, every moment shared.</blockquote>
+      </div>
+      <div class="facets-grid reveal">
+        <div class="facet-card">
+          <div class="facet-icon">🎥</div>
+          <div><h3>Reel Creator</h3><p>High-engagement short-form video with 700K+ views on single reels storytelling that resonates with Muslim women and families.</p></div>
+        </div>
+        <div class="facet-card">
+          <div class="facet-icon">💊</div>
+          <div><h3>Hospital Pharmacist</h3><p>A qualified pharmacist bringing trust and expertise to healthcare-adjacent collabs. Credibility brands can rely on.</p></div>
+        </div>
+        <div class="facet-card">
+          <div class="facet-icon">🌹</div>
+          <div><h3>Teacher & Educator</h3><p>Educating inside classrooms and across social media my audience learns something new every time they scroll.</p></div>
+        </div>
+        <div class="facet-card" style="border-color:#3A2008;">
+          <div class="facet-icon">🎤</div>
+          <div><h3 style="color:var(--gold)">Event Organizer & Host</h3><p>Founder of <em style="color:var(--amber)">Time to Shine</em> live events that celebrate community, talent, and togetherness.</p></div>
+        </div>
+        <div class="facet-card">
+          <div class="facet-icon">👶🏽</div>
+          <div><h3>Twin Mom</h3><p>Sharing the joyful, honest journey of raising twins @hasan_husain_twins. A beloved sub-community on YouTube and Instagram.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- MILESTONE PHOTO SECTION -->
+<section id="milestone-section">
+  <div class="section-inner">
+    <div class="milestone-block">
+      <div class="milestone-text reveal">
+        <div class="milestone-num">24.6K</div>
+        <div class="milestone-sub">Followers & counting</div>
+        <p>From 21K to 24.6K every milestone is a reminder of what's possible when you show up with faith, consistency, and authenticity. <em style="color:var(--gold)">Alhamdulillah.</em></p>
+        <p>The cake on the left captures it all; Hijabi Creator, Mom of Twins, Teacher, Pharmacist, Anchor. Not roles Kubra plays, they're who she is.</p>
+        <div class="milestone-roles">
+          <span class="mrole">Hijabi Creator</span>
+          <span class="mrole">Mom of Twins</span>
+          <span class="mrole">Teacher</span>
+          <span class="mrole">Pharmacist</span>
+          <span class="mrole">Anchor</span>
+        </div>
+      </div>
+      <div class="milestone-img reveal">
+        <div class="glow-ring"></div>
+        <div class="photo-frame">
+          <img src="kubra 21k.jpeg" alt="Kubra Ansari 21K milestone celebration" loading="lazy" />
+          <div class="photo-overlay">
+            <div class="photo-caption">21K Milestone · Alhamdulillah · Dream · Create · Inspire</div>
+          </div>
+        </div>
+        <div class="dream-bar">✦ Dream · Create · Inspire ✦</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="section-inner">
+    <div class="band-stat reveal"><div class="stat-num">24.6K</div><div class="stat-label">Instagram Followers</div></div>
+    <div class="band-stat reveal"><div class="stat-num">3,817</div><div class="stat-label">Total Posts</div></div>
+    <div class="band-stat reveal"><div class="stat-num">1M+</div><div class="stat-label">Reel Reach</div></div>
+    <div class="band-stat reveal"><div class="stat-num">700K+</div><div class="stat-label">Single Reel Views</div></div>
+    <div class="band-stat amber-stat reveal"><div class="stat-num">212+</div><div class="stat-label">Event Posts Live</div></div>
+  </div>
+</div>
+
+<!-- CONTENT PILLARS -->
+<section class="pillars-bg" id="content">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">Content Pillars</p>
+    <h2 class="section-title reveal">What I create</h2>
+    <div class="pillars-grid">
+      <div class="pillar-card reveal"><div class="pillar-emoji">🧕🏽</div><h3>Hijabi Lifestyle</h3><p>Fashion, identity, faith, and confidence. Content celebrating Muslim women living their fullest lives unapologetically.</p></div>
+      <div class="pillar-card reveal"><div class="pillar-emoji">👨‍👩‍👦‍👦</div><h3>Family & Twins</h3><p>The real, warm, funny journey of raising twin boys, a sub-channel adored by parent communities everywhere.</p></div>
+      <div class="pillar-card reveal"><div class="pillar-emoji">📚</div><h3>Education</h3><p>From classroom moments to pen-and-eraser stories, educational content that sparks curiosity and earns trust.</p></div>
+      <div class="pillar-card reveal"><div class="pillar-emoji">💊</div><h3>Health & Pharmacy</h3><p>Credible health tips from a practicing pharmacist, rare authority in the creator space that audiences trust.</p></div>
+      <div class="pillar-card reveal"><div class="pillar-emoji">🎬</div><h3>Viral Reels</h3><p>Storytelling-led short-form videos with organic reach in the hundreds of thousands, built on authenticity over trends.</p></div>
+      <div class="pillar-card reveal"><div class="pillar-emoji">🎤</div><h3>Live Events</h3><p>Organizing and hosting community gatherings, bringing creators, families, and brands together under one roof.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ✦ TIME TO SHINE EVENTS SECTION ✦ -->
+<section class="events-world" id="events">
+  <div class="spotlight-wrap">
+    <div class="spotlight-cone"></div>
+    <div class="spotlight-cone-sharp"></div>
+  </div>
+  <div class="stage-floor"></div>
+
+  <div class="events-inner">
+    <header class="events-header">
+      <span class="events-eyebrow reveal">kubra_event · 1,157 Followers · 212 Posts</span>
+      <h2 class="events-headline reveal">
+        Time to <span class="shine-word">Shine</span>
+      </h2>
+      <p class="events-sub reveal">Kubra's signature event platform, where community meets celebration, talent meets the stage, and every guest leaves inspired.</p>
+      <div class="star-divider reveal"><span>✦</span></div>
+    </header>
+
+    <div class="events-grid">
+      <div class="event-card event-featured reveal">
+        <span class="event-tag">Flagship</span>
+        <div class="event-icon">🎤</div>
+        <h3>Time to Shine</h3>
+        <p>Kubra's headline event series, live gatherings that spotlight talented individuals, celebrate achievements, and unite the community in joy and pride.</p>
+      </div>
+      <div class="event-card reveal">
+        <div class="event-icon">🎉</div>
+        <h3>Community Celebrations</h3>
+        <p>Birthday bashes, milestone parties, and family-friendly gatherings, curated with warmth and organized with precision.</p>
+      </div>
+      <div class="event-card reveal">
+        <div class="event-icon">🏆</div>
+        <h3>Creator Showcases</h3>
+        <p>Hosting junior creators as guests, spotlighting young talent, and giving rising voices a real stage to perform on.</p>
+      </div>
+      <div class="event-card reveal">
+        <div class="event-icon">🎁</div>
+        <h3>Brand Gifting Events</h3>
+        <p>PR unboxings and gifting sessions with local brands like Zumra's Touch, bridging creators and small businesses with style.</p>
+      </div>
+      <div class="event-card reveal">
+        <div class="event-icon">📸</div>
+        <h3>Mini Vlogs & Docusets</h3>
+        <p>Every event captured as compelling mini-vlog content, giving brands and participants lasting memory and social reach.</p>
+      </div>
+      <div class="event-card reveal">
+        <div class="event-icon">🤝</div>
+        <h3>Brand Partnerships</h3>
+        <p>Events sponsored and co-presented with aligned brands a high-impact activation opportunity reaching Kubra's engaged audience live and online.</p>
+      </div>
+    </div>
+
+    <!-- Showcase grid — what the events look like -->
+    <div class="events-showcase reveal">
+      <p class="showcase-label">Moments from Kubra's Events</p>
+      <div class="showcase-grid">
+        <div class="showcase-item">
+          <span class="si-emoji">🎂</span>
+          <span class="si-label">Celebrations</span>
+        </div>
+        <div class="showcase-item">
+          <span class="si-emoji">🎤</span>
+          <span class="si-label">Creator Stage</span>
+        </div>
+        <div class="showcase-item">
+          <span class="si-emoji">🎁</span>
+          <span class="si-label">Brand Gifting</span>
+        </div>
+        <div class="showcase-item">
+          <span class="si-emoji">👨‍👩‍👧‍👦</span>
+          <span class="si-label">Family Gatherings</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="events-cta-row reveal">
+      <a href="https://www.instagram.com/kubra_event" target="_blank" class="btn-stage">✦ Follow @kubra_event</a>
+      <a href="#contact" class="btn-stage-outline">Sponsor an Event</a>
+    </div>
+  </div>
+</section>
+
+<!-- COLLAB -->
+<section id="collab">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">Collaborations</p>
+    <h2 class="section-title reveal">Let's create something<br><em style="font-family:'Cormorant Garamond';font-style:italic;font-weight:300;color:var(--lilac)">meaningful together</em></h2>
+    <div class="collab-grid">
+      <div class="collab-card reveal">
+        <div class="collab-icon">👗</div>
+        <h3>Modest Fashion</h3>
+        <p>Styling videos and brand features that resonate with modest fashion audiences, hijab brands, abayas, and modest wear collections.</p>
+      </div>
+      <div class="collab-card reveal">
+        <div class="collab-icon">🍼</div>
+        <h3>Baby & Kids Brands</h3>
+        <p>Through the twin-mom platform, reach young parents seeking trusted recommendations for baby products, nutrition, and child development.</p>
+      </div>
+      <div class="collab-card reveal">
+        <div class="collab-icon">💄</div>
+        <h3>Halal Beauty</h3>
+        <p>Skincare, halal cosmetics, and wellness brands promoted with integrity and tested with pharmacist-level care.</p>
+      </div>
+      <div class="collab-card reveal" style="border-color:#3A2008;">
+        <div class="collab-icon">🎤</div>
+        <h3 style="color:var(--gold)">Event Sponsorships</h3>
+        <p>Get your brand in front of a live, engaged audience at Time to Shine events stage visibility, gifting features, and exclusive reel coverage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REACH QUOTE -->
+<section class="reach-section">
+  <div class="reach-inner">
+    <p class="section-eyebrow reveal" style="text-align:center;">Audience Trust</p>
+    <blockquote class="reach-quote reveal">
+      "My audience doesn't just watch, they show up. Online and in person. That's the difference between a follower count and a community."
+    </blockquote>
+    <div class="reach-badge reveal">
+      <div class="badge-dot"></div>
+      Kubra Ansari · Verified Creator · Event Host
+      <div class="badge-dot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-text reveal">
+        <p class="section-eyebrow">Get in Touch</p>
+        <h2>Ready to<br>collaborate?</h2>
+        <p>Whether you're a brand seeking genuine reach, a creator ready to collab, or an organizer looking to partner on events I'm just a DM away.</p>
+        <p>I only partner with brands that align with my values of faith, family, and authenticity. Let's build something that matters.</p>
+        <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="https://www.instagram.com/ansarikubra7" target="_blank" class="btn-primary">DM @ansarikubra7</a>
+          <a href="https://www.instagram.com/kubra_event" target="_blank" class="btn-gold">✦ Events Enquiry</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="contact-links">
+          <a href="https://www.instagram.com/ansarikubra7" target="_blank" class="contact-link">
+            <span class="contact-link-icon">📸</span>
+            <div><div class="contact-link-label">Instagram · Creator</div>@ansarikubra7 · 24.6K</div>
+          </a>
+          <a href="https://www.instagram.com/kubra_event" target="_blank" class="contact-link events-link-item">
+            <span class="contact-link-icon">✦</span>
+            <div><div class="contact-link-label">Instagram · Events</div>@kubra_event · 1.1K</div>
+          </a>
+          <a href="https://youtube.com/@hasanhusaintwins" target="_blank" class="contact-link">
+            <span class="contact-link-icon">▶️</span>
+            <div><div class="contact-link-label">YouTube</div>Hasan Husain Twins</div>
+          </a>
+          <a href="https://www.instagram.com/hasan_husain_twins" target="_blank" class="contact-link">
+            <span class="contact-link-icon">👶🏽</span>
+            <div><div class="contact-link-label">Twins' Instagram</div>@hasan_husain_twins</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Kubra Ansari</span> · Hijabi Creator · Hospital Pharmacist · Teacher · <span class="amber">✦ Time to Shine</span> · Alhamdulillah</p>
+</footer>
+
+<script>
+  // Nav scroll state
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Scroll reveal with stagger
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+  // Stagger grid children
+  document.querySelectorAll('.pillars-grid, .events-grid, .collab-grid, .facets-grid, .showcase-grid, .contact-links').forEach(grid => {
+    const children = grid.querySelectorAll('.reveal, .contact-link, .showcase-item');
+    children.forEach((child, i) => {
+      if (child.classList.contains('reveal')) {
+        child.style.transitionDelay = `${i * 0.09}s`;
+      }
+    });
+  });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
